@@ -51,3 +51,41 @@ export function sortByStartYear(series) {
         (a, b) => a.startYear - b.startYear
     );
 }
+// Part C
+
+// C1 - שינוי שם סדרה
+export function renameSeries(series, id, newTitle) {
+    return series.map(show =>
+        show.id === id
+            ? { ...show, title: newTitle }
+            : show
+    );
+}
+
+// C2 - הוספת עונה
+export function addSeason(series, showId, season) {
+    return series.map(show =>
+        show.id === showId
+            ? { ...show, seasons: [...show.seasons, season] }
+            : show
+    );
+}
+
+// C3 - הוספת פרק
+export function addEpisode(series, showId, seasonNumber, episode) {
+    return series.map(show =>
+        show.id === showId
+            ? {
+                ...show,
+                seasons: show.seasons.map(season =>
+                    season.number === seasonNumber
+                        ? {
+                            ...season,
+                            episodes: [...season.episodes, episode]
+                        }
+                        : season
+                )
+            }
+            : show
+    );
+}
