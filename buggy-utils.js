@@ -8,8 +8,16 @@ export function getEpisodeById(season, id) {
         episode => episode.id === Number(id)
     );
 }
-export const addEpisodeToFirstSeason = (show, episode) => {
-  const firstSeason = show.seasons[0];
-  firstSeason.episodes.push(episode);
-  return { ...show };
-};
+export function addEpisodeToFirstSeason(show, episode) {
+    return {
+        ...show,
+        seasons: show.seasons.map((season, index) =>
+            index === 0
+                ? {
+                    ...season,
+                    episodes: [...season.episodes, episode]
+                }
+                : season
+        )
+    };
+}
